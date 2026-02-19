@@ -1,0 +1,52 @@
+[
+  {
+    "name": "HealthCheck",
+    "scriptFile": "IAM.EventFilterFunction.dll",
+    "entryPoint": "IAM.EventFilterFunction.HealthChecks.HealthCheckFunction.RunAsync",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "request",
+        "direction": "In",
+        "type": "httpTrigger",
+        "authLevel": "Anonymous",
+        "methods": [
+          "get"
+        ],
+        "route": "health",
+        "properties": {}
+      },
+      {
+        "name": "$return",
+        "type": "http",
+        "direction": "Out"
+      }
+    ]
+  },
+  {
+    "name": "Adb2cLoginIngestor",
+    "scriptFile": "IAM.EventFilterFunction.dll",
+    "entryPoint": "IAM.EventFilterFunction.Functions.Adb2cLoginIngestor.RunAsync",
+    "language": "dotnet-isolated",
+    "properties": {
+      "IsCodeless": false
+    },
+    "bindings": [
+      {
+        "name": "events",
+        "direction": "In",
+        "type": "eventHubTrigger",
+        "eventHubName": "%EventHub:B2cName%",
+        "consumerGroup": "%EventHub:Adb2cFilterConsumerGroup%",
+        "connection": "EventHubConnection",
+        "cardinality": "Many",
+        "properties": {
+          "supportsDeferredBinding": "True"
+        }
+      }
+    ]
+  }
+]

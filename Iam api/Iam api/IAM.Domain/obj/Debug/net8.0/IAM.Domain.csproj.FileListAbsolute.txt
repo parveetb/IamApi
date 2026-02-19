@@ -1,0 +1,13 @@
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\bin\Debug\net8.0\IAM.Domain.deps.json
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\bin\Debug\net8.0\IAM.Domain.dll
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\bin\Debug\net8.0\IAM.Domain.pdb
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.csproj.AssemblyReference.cache
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.AssemblyInfoInputs.cache
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.AssemblyInfo.cs
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.csproj.CoreCompileInputs.cache
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.sourcelink.json
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.dll
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\refint\IAM.Domain.dll
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\IAM.Domain.pdb
+C:\Users\psb\Documents\Repos\IAM\src\IAM\IAM.Domain\obj\Debug\net8.0\ref\IAM.Domain.dll

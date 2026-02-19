@@ -1,0 +1,237 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IAM.Api</name>
+    </assembly>
+    <members>
+        <member name="T:IAM.Api.Configuration.DefaultConfigSettings">
+            <summary>
+            Default configuration settings.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.DefaultConfigSettings.DefaultCurrency">
+            <summary>
+            Gets or sets the default currency.
+            </summary>
+            <value>The default currency.</value>
+            <example>GBP.</example>
+        </member>
+        <member name="T:IAM.Api.Configuration.UriHealthCheckConfiguration">
+            <summary>
+            Uri Health Check Configuration.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckConfiguration.UriEndPoints">
+            <summary>
+            List of Health Check endpoints.
+            </summary>
+        </member>
+        <member name="T:IAM.Api.Configuration.UriHealthCheckEndPoint">
+            <summary>
+            Uri Health Check Endpoint. For use in configuration.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckEndPoint.Name">
+            <summary>
+            Name of the Uri.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckEndPoint.Uri">
+            <summary>
+            The actual Uri.
+            </summary>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ApplicationController.Post(IAM.Application.Models.CreateApplicationDto)">
+            <summary>
+            Add integration application into IAM, required before adding user consent for applications.
+            </summary>
+            <param name="application"></param>
+            <response code="201">Created.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ApplicationController.Post(IAM.Application.Models.ConsentVersionDto,System.String)">
+            <summary>
+            Allows the consent version for an application to be updated.
+            </summary>
+            <param name="consentVersion"></param>
+            <param name="applicationName"></param>
+            <response code="201">Created.</response>
+            <response code="204">No content.</response>
+            <response code="400">Bad request.</response>
+            <response code="404">Not found.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.AppToWebController.Post(IAM.Application.Models.CreateAppToWebDto)">
+            <summary>
+            Add a new app to web request for users using a mobile app.
+            </summary>
+            <param name="applicationName"></param>
+            <response code="201">Created.</response>
+            <response code="400">Bad Request.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ConsentController.Get(System.String,System.Int32)">
+            <summary>
+            Returns consent value for members of an application.
+            </summary>
+            /// <param name="customerNumber"></param>
+            /// <param name="applicationName"></param>
+            <response code="200">OK.</response>
+            <response code="401">Unauthorized.</response>
+            <response code="404">Not found.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ConsentController.Post(System.String)">
+            <summary>
+            Add consent for applications into IAM and looks to provision or update the 3rd party account if neccessary.
+            </summary>
+            <param name="applicationName"></param>
+            <response code="201">Created.</response>
+            <response code="400">Bad Request.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ConsentController.Post(IAM.Api.Models.AddConsentViewModel)">
+            <summary>
+            Server to Server Call - Add consent for applications into IAM and looks to provision or update the 3rd party account if neccessary.
+            </summary>
+            <param name="model"></param>
+            <response code="201">Created.</response>
+            <response code="400">Bad Request.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Get(System.Int32)">
+            <summary>
+            Returns member data
+            </summary>
+            <param name="customerNumber"></param>
+            <response code="200">OK.</response>
+            <response code="400">Bad request.</response>
+            <response code="404">Not found.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Get(System.Guid)">
+            <summary>
+            Returns member data using the B2C Object ID (IdpId).
+            </summary>
+            <param name="idpId"></param>
+            <response code="200">OK.</response>
+            <response code="400">Bad request.</response>
+            <response code="404">Not found.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Get(System.Nullable{System.Guid},System.String)">
+            <summary>
+            Returns member data using the UniqueId and appName.
+            </summary>
+            <param name="uniqueId"></param>
+            <param name="appName"></param>
+            <response code="200">OK.</response>
+            <response code="400">Bad request.</response>
+            <response code="404">Not found.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Put(IAM.Application.Models.Members.UpsertMemberViewModel)">
+            <summary>
+            Updates or creates member data
+            </summary>
+            <param name="request"></param>
+            <response code="200">OK.</response>
+            <response code="201">Created.</response>
+            <response code="400">Bad request.</response>
+            <response code="409">Conflict.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Post(IAM.Application.Models.Members.UpsertMemberViewModel)">
+            <summary>
+            Creates member data.
+            </summary>
+            <param name="request"></param>
+            <response code="200">OK.</response>
+            <response code="201">Created.</response>
+            <response code="400">Bad request.</response>
+            <response code="409">Conflict.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.MemberController.Patch(IAM.Application.Models.Members.UpsertMemberViewModel)">
+            <summary>
+            Patches member data.Consumed by adb2c to update member data when a user signs up or reset account details.
+            </summary>
+            <param name="request"></param>
+            <response code="200">OK.</response>
+            <response code="201">Created.</response>
+            <response code="400">Bad request.</response>
+            <response code="409">Conflict.</response>
+            <response code="500">Internal server error.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.UniqueIdentifierController.Put(System.Int32,IAM.Api.Models.AddUniqueIdViewModel)">
+            <summary>
+            Server to Server Call - Add unique identifier for a combination set of an application and a user into IAM.
+            </summary>
+            <param name="model"></param>
+            <param name="customerNumber"></param>
+            <response code="201">Created.</response>
+            <response code="204">No Content.</response>
+            <response code="400">Bad Request.</response>
+            <response code="404">Not Found.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="T:IAM.Api.Middleware.ErrorHandling.ErrorHandlingMiddleware">
+            <summary>
+            Capture unexpected oData Exceptions within middleware and format them as an ODataError object.
+            </summary>
+        </member>
+        <member name="M:IAM.Api.Middleware.ErrorHandling.ErrorHandlingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Hosting.IHostEnvironment)">
+            <summary>
+            Capture unexpected oData Exceptions and format them as an ODataError object.
+            </summary>
+            <param name="next"></param>
+            <param name="env"></param>
+        </member>
+        <member name="M:IAM.Api.Middleware.Extensions.ServiceRegistrationExtension.AddServicesInAssembly(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfigurationRoot)">
+            <summary>
+            Adds the services in assembly.
+            </summary>
+            <param name="services">The services.</param>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="T:IAM.Api.Middleware.Swagger.UnusedComponentSchemaCleaner">
+            <summary>
+            Removes unreferenced component schemas from the OpenAPI document.
+            </summary>
+        </member>
+        <member name="T:IAM.Api.Models.AddConsentViewModel">
+            <summary>
+            View model for adding consent.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.ApplicationName">
+            <summary>
+            Name of the application to which the consent is given.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.CustomerNumber">
+            <summary>
+            Customer number of the user the consenting
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.ProvisionUser">
+            <summary>
+            Provision user to 3rd party system if available.
+            </summary>
+        </member>
+        <member name="T:IAM.Api.Models.AddUniqueIdViewModel">
+            <summary>
+            View model for adding Unique Id.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddUniqueIdViewModel.ApplicationName">
+            <summary>
+            Name of the application to which the Unique Id is created.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddUniqueIdViewModel.UniqueId">
+            <summary>
+            Unique Identifier value for a specific user and application
+            </summary>
+        </member>
+    </members>
+</doc>

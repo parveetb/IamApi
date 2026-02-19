@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "+VS63bKllFM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\psb\\Documents\\Repos\\IAM\\src\\IAM\\IAM.Domain\\IAM.Domain.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\psb\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.8\\microsoft.entityframeworkcore.abstractions.9.0.8.nupkg.sha512",
+    "C:\\Users\\psb\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

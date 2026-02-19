@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IAM.Application</name>
+    </assembly>
+    <members>
+        <member name="T:IAM.Application.Interfaces.IServiceRegistration">
+            <summary>
+            Interface allows middleware to be registered from separate classes.
+            </summary>
+        </member>
+        <member name="M:IAM.Application.Interfaces.IServiceRegistration.RegisterServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfigurationRoot)">
+            <summary>
+            Register middleware.
+            </summary>
+        </member>
+        <member name="M:IAM.Application.Interfaces.Services.IConsentService.GetConsentedAsync(System.Int64,System.String)">
+            <summary>
+            Checks if the member has consented to Nudge, if yes and the members details have changed, the new details are sent to Nudge.
+            </summary>
+            <param name="customerNumber">Customer number for member.</param>
+            <param name="applicationName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:IAM.Application.Interfaces.Services.IConsentService.AddConsentAsync(System.Int64,System.String,System.Boolean)">
+            <summary>
+            Add consent for Nudge and sends members details to Nudge if they haven't been sent before or have changed.
+            </summary>
+            <param name="customerNumber">Customer number for member.</param>
+            <param name="applicationName">Name of the application to provision</param>
+            <param name="provisionUser">Trigger provisioning of the user to the third party system</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

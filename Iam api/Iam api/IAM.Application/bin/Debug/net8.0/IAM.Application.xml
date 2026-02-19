@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IAM.Application</name>
+    </assembly>
+    <members>
+        <member name="T:IAM.Application.Interfaces.IProvisioningService">
+            <summary>
+            
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:IAM.Application.Interfaces.IProvisioningService.Register(Microsoft.Extensions.Hosting.IHostApplicationBuilder)" -->
+        <member name="M:IAM.Application.Interfaces.IProvisioningService.ProvisionAsync(System.Int64,IAM.Application.Models.ApplicationDto)">
+            <summary>
+            Provisions a user using the provisioning service. This method is called when a user needs to be provisioned in an external system, such as a third-party service.
+            </summary>
+            <param name="provisionUser"></param>
+            <returns></returns>
+        </member>
+        <member name="M:IAM.Application.Interfaces.IProvisioningServiceFactory.ProvisionUserAsync(System.Int64,IAM.Application.Models.ApplicationDto)">
+            <summary>
+            Provisions a user using the  service for the specified application name.
+            </summary>
+            <param name="applicationName">The name of the application.</param>
+            <returns>An instance of Result.</returns>
+        </member>
+        <member name="M:IAM.Application.Interfaces.IProvisioningServiceFactory.DeprovisionUserAsync(System.Int64,IAM.Application.Models.ApplicationDto)">
+            <summary>
+            Deprovisions a user using the service for the specified application name and customer number.
+            </summary>
+            <param name="applicationName">The name of the application.</param>
+            <param name="customerNumber">The customer number.</param>
+            <returns>An instance of Result.</returns>
+        </member>
+        <member name="T:IAM.Application.Interfaces.IServiceRegistration">
+            <summary>
+            Interface allows middleware to be registered from separate classes.
+            </summary>
+        </member>
+        <member name="M:IAM.Application.Interfaces.IServiceRegistration.RegisterServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfigurationRoot)">
+            <summary>
+            Register middleware.
+            </summary>
+        </member>
+        <member name="M:IAM.Application.Interfaces.Services.IConsentService.GetConsentAsync(System.Int32,System.String)">
+            <summary>
+            Checks if the member has consented to the application and returns the details.
+            </summary>
+            <param name="customerNumber">Customer number for member.</param>
+            <param name="applicationName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:IAM.Application.Interfaces.Services.IConsentService.GetConsentAndUniqueIdAsync(System.Int32,System.String)">
+            <summary>
+            Checks if the member has consented to the application and returns details plus the unique id if it exsits.
+            </summary>
+            <param name="customerNumber">Customer number for member.</param>
+            <param name="applicationName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:IAM.Application.Interfaces.Services.IConsentService.AddConsentAsync(System.Int32,System.String,System.Boolean)">
+            <summary>
+            Add consent for the application and provisions the user if provisionUser is true.
+            </summary>
+            <param name="customerNumber">Customer number for member.</param>
+            <param name="applicationName">Name of the application to provision</param>
+            <param name="provisionUser">Trigger provisioning of the user to the third party system</param>
+            <returns></returns>
+        </member>
+        <member name="T:IAM.Application.Models.CreateApplicationDto">
+            <summary>
+            model to register a new application in the system
+            </summary>
+        </member>
+        <member name="P:IAM.Application.Models.CreateApplicationDto.Name">
+            <summary>
+            User friendly name of the application
+            </summary>
+        </member>
+        <member name="P:IAM.Application.Models.CreateApplicationDto.ExternalId">
+            <summary>
+            IDentifier for the application used by B2C. This is typically the Application ID in Azure AD B2C for OIDC applications or the entity id for SAML applications.
+            </summary>
+        </member>
+        <member name="P:IAM.Application.Models.CreateApplicationDto.ProvisioningServiceName">
+            <summary>
+             Optional property for the name of the provisioning service associated with the application
+            </summary>
+        </member>
+        <member name="T:IAM.Application.Services.ProvisioningServiceFactory">
+            <summary>
+            Generic service wrapper around IProvisioningService to allow for provisioning and de-provisioning of users based on a key stored in the DB
+            </summary>
+            <param name="serviceProvider"></param>
+        </member>
+        <member name="M:IAM.Application.Services.ProvisioningServiceFactory.#ctor(System.IServiceProvider)">
+            <summary>
+            Generic service wrapper around IProvisioningService to allow for provisioning and de-provisioning of users based on a key stored in the DB
+            </summary>
+            <param name="serviceProvider"></param>
+        </member>
+        <member name="M:IAM.Application.Services.ProvisioningServiceFactory.ProvisionUserAsync(System.Int64,IAM.Application.Models.ApplicationDto)">
+            <summary>
+            Provisioning wrapper.
+            </summary>
+            <param name="user"></param>
+            <param name="serviceKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:IAM.Application.Services.ProvisioningServiceFactory.DeprovisionUserAsync(System.Int64,IAM.Application.Models.ApplicationDto)">
+            <summary>
+            De-provisioning wrapper.
+            </summary>
+            <param name="user"></param>
+            <param name="serviceKey"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

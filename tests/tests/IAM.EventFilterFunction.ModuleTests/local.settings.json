@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobs.Adb2cLoginIngestor.Disabled": "false",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "Graph:ExtensionsAppClientId": "ExtensionsAppClientId",
+    "Graph:CustomerNumberCacheExpiryHours": 6,
+    "EventFiltering:MyProductsAppId": "e90b69bd-f252-4f43-bd77-c31d378c9ee6",
+    "EventFiltering:MemberAppAppId": "7dcfe330-5cd4-484f-a746-ea64fce8da46",
+    "EventFiltering:MemberPortalAppId": "a356dd47-0138-4af5-b5d4-af41e8562132"
+  }
+}

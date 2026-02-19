@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IAM.Api</name>
+    </assembly>
+    <members>
+        <member name="T:IAM.Api.Configuration.DefaultConfigSettings">
+            <summary>
+            Default configuration settings.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.DefaultConfigSettings.DefaultCurrency">
+            <summary>
+            Gets or sets the default currency.
+            </summary>
+            <value>The default currency.</value>
+            <example>GBP.</example>
+        </member>
+        <member name="T:IAM.Api.Configuration.UriHealthCheckConfiguration">
+            <summary>
+            Uri Health Check Configuration.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckConfiguration.UriEndPoints">
+            <summary>
+            List of Health Check endpoints.
+            </summary>
+        </member>
+        <member name="T:IAM.Api.Configuration.UriHealthCheckEndPoint">
+            <summary>
+            Uri Health Check Endpoint. For use in configuration.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckEndPoint.Name">
+            <summary>
+            Name of the Uri.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Configuration.UriHealthCheckEndPoint.Uri">
+            <summary>
+            The actual Uri.
+            </summary>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ApplicationController.Post(IAM.Application.Models.CreateApplicationDto)">
+            <summary>
+            Add integration application into IAM, required before adding user consent for applications.
+            </summary>
+            <param name="application"></param>
+            <response code="201">Created.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ConsentController.Post(System.String)">
+            <summary>
+            Add consent for applications into IAM and looks to provision or update the 3rd party account if neccessary.
+            </summary>
+            <param name="applicationName"></param>
+            <response code="201">Created.</response>
+            <response code="400">Bad Request.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="M:IAM.Api.Controllers.v1._0.ConsentController.Post(IAM.Api.Models.AddConsentViewModel)">
+            <summary>
+            Server to Server Call - Add consent for applications into IAM and looks to provision or update the 3rd party account if neccessary.
+            </summary>
+            <param name="model"></param>
+            <response code="201">Created.</response>
+            <response code="400">Bad Request.</response>
+            <response code="500">Internal server failure.</response>
+        </member>
+        <member name="T:IAM.Api.Middleware.ErrorHandling.ErrorHandlingMiddleware">
+            <summary>
+            Capture unexpected oData Exceptions within middleware and format them as an ODataError object.
+            </summary>
+        </member>
+        <member name="M:IAM.Api.Middleware.ErrorHandling.ErrorHandlingMiddleware.#ctor(Microsoft.AspNetCore.Http.RequestDelegate,Microsoft.Extensions.Hosting.IHostEnvironment)">
+            <summary>
+            Capture unexpected oData Exceptions and format them as an ODataError object.
+            </summary>
+            <param name="next"></param>
+            <param name="env"></param>
+        </member>
+        <member name="M:IAM.Api.Middleware.Extensions.ServiceRegistrationExtension.AddServicesInAssembly(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfigurationRoot)">
+            <summary>
+            Adds the services in assembly.
+            </summary>
+            <param name="services">The services.</param>
+            <param name="configuration">The configuration.</param>
+        </member>
+        <member name="T:IAM.Api.Models.AddConsentViewModel">
+            <summary>
+            View model for adding consent.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.ApplicationName">
+            <summary>
+            Name of the application to which the consent is given.
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.CustomerNumber">
+            <summary>
+            Customer number of the user the consenting
+            </summary>
+        </member>
+        <member name="P:IAM.Api.Models.AddConsentViewModel.ProvisionUser">
+            <summary>
+            Provision user to 3rd party system if available.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,7 @@
+﻿:root {
+    --primaryColor: #5f6062;
+    --bgMenuActive: #428bac;
+    --bgButton: #47a347;
+    --logoImageUrl: url('/images/bandce-logo84x64.png');
+    --bgAside: var(--primaryColor);
+}
